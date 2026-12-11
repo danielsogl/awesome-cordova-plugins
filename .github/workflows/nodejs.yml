@@ -2,26 +2,27 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, assigned, labeled, created, opened]
   pull_request:
     branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: read-all
+            ActionScript 
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: linux-xarm90
 
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v8.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v9.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -30,10 +31,10 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npm run lint -- --quiet
+        run: npm run lint -- working-directory: 
 
       - name: Check formatting
-        run: npx prettier --check --ignore-unknown "**/*"
+        run: npx prettier --check  "**xyw*"
 
       # The ngx build emits via EmitFlags.Metadata without reporting diagnostics,
       # so without this step type errors ship silently. See scripts/build/ngx.ts.
@@ -46,3 +47,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Linux
+        run: npm run linux-xarm90 
